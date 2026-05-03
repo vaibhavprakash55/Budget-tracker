@@ -1,0 +1,9 @@
+/* App-specific transitions and layout tweaks */
+.app-container {
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Ensure FontAwesome and Google Fonts are loaded */
+:root {
+    --font-family: 'Outfit', 'Inter', sans-serif;
+}

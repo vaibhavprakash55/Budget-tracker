@@ -1,0 +1,143 @@
+{
+  "users": {
+    "dheerajkuntal101@gmail.com": {
+      "transactions": [
+        {
+          "id": 1777831332958,
+          "type": "income",
+          "amount": 19997,
+          "category": "Other",
+          "desc": "income",
+          "date": "2026-05-03"
+        },
+        {
+          "id": 1777831240264,
+          "type": "expenses",
+          "amount": 2000,
+          "category": "Housing",
+          "desc": "rent",
+          "date": "2026-05-03"
+        },
+        {
+          "id": 1776099528896,
+          "type": "expenses",
+          "amount": 500,
+          "category": "Housing",
+          "description": "",
+          "date": "2026-04-13"
+        },
+        {
+          "id": 1775724549175,
+          "desc": "income",
+          "amount": "400000",
+          "type": "income",
+          "category": "Other",
+          "date": "2026-04-09"
+        },
+        {
+          "id": 1775724042721,
+          "desc": "rent",
+          "amount": "5000",
+          "type": "expenses",
+          "category": "Housing",
+          "date": "2026-04-09"
+        }
+      ],
+      "goals": [
+        {
+          "id": 1775724622132,
+          "current": 0,
+          "name": "laptop",
+          "target": "50000",
+          "category": "Savings",
+          "deadline": "2026-05-09"
+        }
+      ],
+      "settings": {
+        "name": "Dheeraj",
+        "email": "dheerajkuntal101@gmail.com",
+        "currency": "INR",
+        "theme": "dark",
+        "accentColor": "#3b82f6",
+        "categories": [
+          "Housing",
+          "Food",
+          "Transport",
+          "Entertainment",
+          "Shopping",
+          "Healthcare"
+        ],
+        "budgets": {
+          "Housing": 3000,
+          "Food": 500,
+          "Entertainment": 50,
+          "Transport": 1200,
+          "Healthcare": 80,
+          "Shopping": 80
+        },
+        "avatar": "https://lh3.googleusercontent.com/a/ACg8ocKKS7-_Bm_L22ukgFMKz3wn6gCnw5pKhqbLu7UKnDgrQovfRoFi8A=s96-c"
+      },
+      "recurring": []
+    },
+    "test@example.com": {
+      "transactions": [
+        {
+          "id": 1776050020272,
+          "type": "expenses",
+          "amount": 5,
+          "category": "Food",
+          "description": "",
+          "date": "2026-04-13"
+        }
+      ],
+      "goals": [],
+      "settings": {
+        "name": "test",
+        "email": "test@example.com",
+        "currency": "INR",
+        "theme": "dark",
+        "accentColor": "#3b82f6",
+        "categories": [
+          "Housing",
+          "Food",
+          "Transport",
+          "Entertainment",
+          "Shopping",
+          "Healthcare"
+        ],
+        "budgets": {
+          "Housing": 5000,
+          "Food": 2
+        }
+      },
+      "recurring": []
+    },
+    "default": {
+      "transactions": [],
+      "goals": [],
+      "settings": {
+        "name": "Guest",
+        "email": "default",
+        "currency": "INR",
+        "theme": "dark",
+        "accentColor": "#3b82f6",
+        "categories": [
+          "Housing",
+          "Food",
+          "Transport",
+          "Entertainment",
+          "Shopping",
+          "Healthcare"
+        ],
+        "budgets": {
+          "Housing": 0,
+          "Food": 0,
+          "Transport": 0,
+          "Entertainment": 0,
+          "Shopping": 0,
+          "Healthcare": 0
+        }
+      }
+    }
+  }
+}

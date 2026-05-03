@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProBudget | Smart Finance</title>
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="auth-wrapper">
+        <!-- Background Animations -->
+        <div class="auth-bg-blobs">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+
+        <div class="auth-card glass-panel fade-in-up">
+            <div class="auth-header staggered-1">
+                <div class="app-logo">
+                    <i class="fa-solid fa-piggy-bank"></i>
+                </div>
+                <h1>ProBudget</h1>
+                <p>Smart Financial Management</p>
+            </div>
+            
+            <form id="login-form" class="auth-form staggered-2">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="login-email" class="glass-input" placeholder="name@company.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="login-password" class="glass-input" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <div class="form-footer">
+                    <a href="#" class="btn-text small">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn-primary glass-button wide animate-pulse glow-button hover-lift">Sign In</button>
+            </form>
+
+            <div class="auth-divider staggered-3">
+                <span>Or continue with</span>
+            </div>
+
+            <div class="social-auth staggered-3">
+                <button class="glass-button circle-alt" id="btn-login-google"><i class="fa-brands fa-google"></i></button>
+                <button class="glass-button circle-alt" id="btn-login-apple"><i class="fa-brands fa-apple"></i></button>
+            </div>
+
+            <p class="auth-switch staggered-4">Already have an account? <a href="#" id="show-login">Sign In</a></p>
+        </div>
+
+        <!-- Signup Card -->
+        <div class="auth-card glass-panel" id="auth-signup" style="display: none;">
+            <div class="auth-header">
+                <div class="app-logo"><i class="fa-solid fa-chart-pie"></i></div>
+                <h1>Create Account</h1>
+                <p class="text-muted">Join ProBudget today</p>
+            </div>
+
+            <form id="signup-form" class="auth-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" class="glass-input" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" class="glass-input" placeholder="name@company.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="glass-input" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary glass-button wide glow-button hover-lift">Get Started</button>
+            </form>
+
+            <div class="auth-divider">
+                <span>OR</span>
+            </div>
+
+            <div class="social-auth">
+                <button class="glass-button circle-alt" onclick="handleSocialLogin('Google')"><i class="fa-brands fa-google"></i></button>
+                <button class="glass-button circle-alt" onclick="handleSocialLogin('Apple')"><i class="fa-brands fa-apple"></i></button>
+            </div>
+
+            <p class="auth-switch">Already have an account? <a href="#" id="back-to-login">Sign In</a></p>
+        </div>
+    </div>
+
+    <!-- Main App Wrapper (Hidden by default) -->
+    <div id="main-app" style="display: none;">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-wallet"></i>
+                <h2>ProBudget</h2>
+            </div>
+            <nav class="menu">
+                <a href="#" class="menu-item" data-target="dashboard" data-title="Dashboard Overview"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                <a href="#" class="menu-item" data-target="transactions" data-title="Transaction History"><i class="fa-solid fa-money-bill-transfer"></i> Transactions</a>
+                <a href="#" class="menu-item" data-target="goals" data-title="Your Financial Goals"><i class="fa-solid fa-bullseye"></i> Goals</a>
+                <a href="#" class="menu-item" data-target="settings" data-title="Website Settings"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=User&background=ffd700&color=fff" alt="User" class="avatar">
+                <div class="user-info">
+                    <p class="user-name">Welcome Back</p>
+                    <p class="user-status">Premium Plan</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Content -->
+        <main class="main-content">
+            <header class="top-nav">
+                <h1 id="page-title">Dashboard Overview</h1>
+                <div class="nav-actions">
+                    <button class="btn-icon glass-button"><i class="fa-regular fa-bell"></i></button>
+                    <button class="btn-icon glass-button"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <div id="view-dashboard" class="fade-in">
+            <!-- Metrics Cards -->
+            <section class="summary-cards">
+                <div class="card glass-panel highlight-blue hover-lift staggered-1">
+                    <div class="card-header">
+                        <h3>Total Balance</h3>
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <div class="card-body">
+                        <h2 id="total-balance">₹0.00</h2>
+                        <p class="trend positive"><i class="fa-solid fa-arrow-up"></i> +1.5% vs last month</p>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="budget-progress" style="width: 45%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card glass-panel hover-lift staggered-2">
+                    <div class="card-header">
+                        <h3>Total Income</h3>
+                        <i class="fa-solid fa-arrow-trend-up text-blue"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="amount-group">
+                            <span class="label">Actual:</span>
+                            <h2 id="actual-income">₹0.00</h2>
+                        </div>
+                        <div class="amount-group small">
+                            <span class="label">Estimated:</span>
+                            <span id="est-income">₹0.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card glass-panel hover-lift staggered-3">
+                    <div class="card-header">
+                        <h3>Total Expenses</h3>
+                        <i class="fa-solid fa-arrow-trend-down text-yellow"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="amount-group">
+                            <span class="label">Actual:</span>
+                            <h2 id="actual-expenses">₹0.00</h2>
+                        </div>
+                        <div class="amount-group small">
+                            <span class="label">Estimated:</span>
+                            <span id="est-expenses">₹0.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card glass-panel hover-lift staggered-4">
+                    <div class="card-header">
+                        <h3>Total Savings</h3>
+                        <i class="fa-solid fa-piggy-bank text-blue"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="amount-group">
+                            <span class="label">Actual:</span>
+                            <h2 id="actual-savings">₹0.00</h2>
+                        </div>
+                        <div class="amount-group small">
+                            <span class="label">Estimated:</span>
+                            <span id="est-savings">₹0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="content-grid">
+                <!-- Data Visualization -->
+                <section class="chart-section glass-panel fade-in-up">
+                    <div class="section-header">
+                        <h2>Budget Overview</h2>
+                        <div class="chart-legend">
+                            <span class="dot bg-blue"></span> Income Remainder
+                            <span class="dot bg-yellow"></span> Expenses
+                            <span class="dot bg-light-blue"></span> Savings
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Action Form -->
+                <section class="transaction-section glass-panel hover-lift fade-in-up">
+                    <div class="section-header">
+                        <h2>Add Entry</h2>
+                    </div>
+                    <form id="transaction-form" class="transaction-form">
+                        <div class="form-group">
+                            <label for="desc">Description <span class="required">*</span></label>
+                            <input type="text" id="desc" class="glass-input" placeholder="e.g., Monthly Salary, Rent" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="type">Category <span class="required">*</span></label>
+                                <select id="type" class="glass-input" required>
+                                    <option value="income">Income</option>
+                                    <option value="expenses">Expenses</option>
+                                    <option value="savings">Savings</option>
+                                </select>
+                            </div>
+                            <div class="form-group half">
+                                <label for="date">Date <span class="required">*</span></label>
+                                <input type="date" id="date" class="glass-input" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="t-note">Note / Description</label>
+                            <textarea id="t-note" class="glass-input" rows="2" placeholder="What was this for?"></textarea>
+                        </div>
+                        <input type="hidden" id="edit-transaction-id">
+                        <button type="submit" id="btn-save-transaction" class="btn-primary glass-button glow-button hover-lift"><i class="fa-solid fa-plus"></i> Add Transaction</button>
+                    </form>
+                </section>
+
+                <!-- Recent Activity Section -->
+                <section class="recent-activity-section glass-panel fade-in-up staggered-4">
+                    <div class="section-header">
+                        <h2>Recent Activity</h2>
+                        <button class="btn-text small" onclick="switchTab('transactions')">View All</button>
+                    </div>
+                    <div class="recent-activity-list" id="dashboard-recent-activity">
+                        <!-- Dynamic items injected by JS -->
+                        <div class="activity-item">
+                            <div class="activity-info">
+                                <div class="activity-icon bg-blue"><i class="fa-solid fa-plus"></i></div>
+                                <div class="activity-details">
+                                    <h4>Initial Sync</h4>
+                                    <p>Getting your data ready...</p>
+                                </div>
+                            </div>
+                            <div class="activity-amount text-blue">+ ₹0.00</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Trend Visualization -->
+            <section class="trend-section glass-panel">
+                <div class="section-header">
+                    <h2>Cash Flow Trend</h2>
+                    <div class="chart-legend">
+                        <span class="dot bg-light-blue"></span> Income
+                        <span class="dot bg-yellow"></span> Expenses
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </section>
+            </div>
+
+            <!-- Transactions View -->
+            <div id="view-transactions" class="fade-in" style="display: none;">
+                <div class="section-header">
+                    <h2>Manage Transactions</h2>
+                    <div class="nav-actions">
+                        <button class="btn-icon glass-button" title="Search Toggle" id="btn-show-search"><i class="fa-solid fa-search"></i></button>
+                        <button class="btn-icon glass-button" title="Export CSV" id="btn-export-csv"><i class="fa-solid fa-file-csv"></i></button>
+                        <button class="btn-icon glass-button danger" title="Clear All Data" id="btn-clear-all" style="color:var(--danger);"><i class="fa-solid fa-trash-can"></i></button>
+                        <button class="btn-primary glass-button" onclick="showView('dashboard'); document.getElementById('desc').focus()"><i class="fa-solid fa-plus"></i> New Entry</button>
+                    </div>
+                </div>
+
+                <!-- Advanced Filters Toolbar -->
+                <div class="filter-toolbar glass-panel">
+                    <div class="filter-row">
+                        <div class="filter-group search">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" id="search-transactions" placeholder="Search by description or note..." class="glass-input">
+                        </div>
+                        <div class="filter-group">
+                            <select id="filter-type" class="glass-input">
+                                <option value="all">All Types</option>
+                                <option value="income">Income</option>
+                                <option value="expenses">Expenses</option>
+                                <option value="savings">Savings</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <input type="date" id="filter-date-start" class="glass-input" title="Start Date">
+                        </div>
+                        <div class="filter-group">
+                            <input type="date" id="filter-date-end" class="glass-input" title="End Date">
+                        </div>
+                        <button id="btn-reset-filters" class="glass-button small">Reset</button>
+                    </div>
+                </div>
+
+                <div class="glass-panel" style="padding: 1.5rem; margin-top: 1rem;">
+                    <div class="table-responsive">
+                        <table class="transaction-table">
+                            <thead>
+                                <tr>
+                                    <th class="sortable" data-sort="date">Date <i class="fa-solid fa-sort"></i></th>
+                                    <th>Title / Note</th>
+                                    <th>Category</th>
+                                    <th class="sortable text-right" data-sort="amount">Amount <i class="fa-solid fa-sort"></i></th>
+                                    <th style="text-align: center;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="full-transaction-list">
+                                <!-- JS Injection -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="pagination-footer">
+                        <span class="pagination-info" id="pagination-info">Showing 0 to 0 of 0</span>
+                        <div class="pagination-controls">
+                            <button id="prev-page" class="glass-button circle"><i class="fa-solid fa-chevron-left"></i></button>
+                            <span id="page-number" class="current-page">1</span>
+                            <button id="next-page" class="glass-button circle"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goals View -->
+            <div id="view-goals" class="fade-in" style="display: none;">
+                <div class="section-header">
+                    <h2>Financial Goals</h2>
+                    <div class="nav-actions">
+                        <button class="btn-icon glass-button hover-lift" title="Export Goals" id="btn-export-goals" style="font-size: 1rem;"><i class="fa-solid fa-download"></i></button>
+                        <button class="btn-primary glass-button hover-lift glow-button" id="btn-create-goal" style="margin-top:0; padding: 10px 16px;"><i class="fa-solid fa-plus"></i> New Goal</button>
+                    </div>
+                </div>
+                <div class="goals-grid" id="goals-container">
+                    <!-- Dynamic Goal Cards injected by JS -->
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div id="view-settings" class="fade-in" style="display: none;">
+                <div class="settings-layout">
+                    <!-- Settings Sidebar -->
+                    <aside class="settings-nav glass-panel">
+                        <button class="s-nav-item active" data-sec="s-profile"><i class="fa-solid fa-user-circle"></i> Profile</button>
+                        <button class="s-nav-item" data-sec="s-appearance"><i class="fa-solid fa-palette"></i> Appearance</button>
+                        <button class="s-nav-item" data-sec="s-security"><i class="fa-solid fa-shield-halved"></i> Security</button>
+                        <button class="s-nav-item" data-sec="s-notification"><i class="fa-solid fa-bell"></i> Notifications</button>
+                        <button class="s-nav-item" data-sec="s-budget"><i class="fa-solid fa-sliders"></i> Budget & Categories</button>
+                        <button class="s-nav-item" data-sec="s-language"><i class="fa-solid fa-language"></i> Language</button>
+                        <button class="s-nav-item" data-sec="s-data"><i class="fa-solid fa-database"></i> Data Management</button>
+                        <button class="s-nav-item danger" data-sec="s-account"><i class="fa-solid fa-circle-user"></i> Account</button>
+                    </aside>
+
+                    <!-- Settings Content -->
+                    <div class="settings-content glass-panel" id="settings-sections">
+                        
+                        <!-- Profile Section -->
+                        <section id="s-profile" class="settings-section active">
+                            <h2>Profile Settings</h2>
+                            <div class="profile-upload">
+                                <img src="https://ui-avatars.com/api/?name=User&background=ffd700&color=fff" id="profile-preview" class="avatar big">
+                                <div class="upload-btn-wrapper">
+                                    <button class="glass-button"><i class="fa-solid fa-camera"></i> Change Photo</button>
+                                    <input type="file" id="profile-upload-input" accept="image/*">
+                                </div>
+                            </div>
+                            <form id="form-profile" class="transaction-form" style="margin-top:2rem;">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="pref-name" class="glass-input" value="Welcome Back">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address</label>
+                                    <input type="email" id="pref-email" class="glass-input" value="user@example.com">
+                                </div>
+                                <button type="submit" class="btn-primary glass-button hover-lift glow-button"><i class="fa-solid fa-check"></i> Save Profile</button>
+                            </form>
+                        </section>
+
+                        <!-- Appearance Section -->
+                        <section id="s-appearance" class="settings-section">
+                            <h2>Appearance</h2>
+                            <div class="setting-item">
+                                <div>
+                                    <h3>Dark Mode and Light Mode</h3>
+                                    <p class="text-muted">Switch between themes instantly.</p>
+                                </div>
+                                <button id="theme-toggle" class="btn-primary glass-button"><i class="fa-solid fa-toggle-off" style="margin-right: 6px; font-size: 1.2rem;"></i> <span>Enable Light Mode</span></button>
+                            </div>
+                            <div class="setting-item">
+                                <div>
+                                    <h3>Theme Color</h3>
+                                    <p class="text-muted">Choose your primary accent color.</p>
+                                </div>
+                                <div class="color-picker">
+                                    <span class="color-dot active" data-color="#3b82f6" style="background:#3b82f6;"></span>
+                                    <span class="color-dot" data-color="#10b981" style="background:#10b981;"></span>
+                                    <span class="color-dot" data-color="#f59e0b" style="background:#f59e0b;"></span>
+                                    <span class="color-dot" data-color="#ef4444" style="background:#ef4444;"></span>
+                                    <span class="color-dot" data-color="#a855f7" style="background:#a855f7;"></span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Security Section -->
+                        <section id="s-security" class="settings-section">
+                            <h2>Security Settings</h2>
+                            <form id="form-security" class="transaction-form">
+                                <div class="form-group">
+                                    <label>New Password</label>
+                                    <input type="password" class="glass-input" placeholder="••••••••">
+                                </div>
+                                <div class="form-group">
+                                    <label>Confirm Password</label>
+                                    <input type="password" class="glass-input" placeholder="••••••••">
+                                </div>
+                                <div class="setting-item no-border">
+                                    <div>
+                                        <h3>Two-Factor Authentication</h3>
+                                        <p class="text-muted">Add an extra layer of security (Optional).</p>
+                                    </div>
+                                    <div class="switch-ui"><input type="checkbox" id="pref-2fa"><label for="pref-2fa"></label></div>
+                                </div>
+                                <button type="submit" class="btn-primary glass-button glow-button hover-lift"><i class="fa-solid fa-lock"></i> Update Security</button>
+                            </form>
+                        </section>
+
+                        <!-- Notifications Section -->
+                        <section id="s-notification" class="settings-section">
+                            <h2>Notifications</h2>
+                            <div class="setting-item">
+                                <div>
+                                    <h3>Email Notifications</h3>
+                                    <p class="text-muted">Receive weekly reports and budget alerts via email.</p>
+                                </div>
+                                <div class="switch-ui"><input type="checkbox" id="pref-notif-email" checked><label for="pref-notif-email"></label></div>
+                            </div>
+                            <div class="setting-item">
+                                <div>
+                                    <h3>Browser Alerts</h3>
+                                    <p class="text-muted">Show real-time notifications on the website.</p>
+                                </div>
+                                <div class="switch-ui"><input type="checkbox" id="pref-notif-alert" checked><label for="pref-notif-alert"></label></div>
+                            </div>
+                        </section>
+
+                        <!-- Budget Settings Section -->
+                        <section id="s-budget" class="settings-section">
+                            <h2>Budget & Categories</h2>
+                            <div class="form-group">
+                                <label>Monthly Spending Limit (₹)</label>
+                                <input type="number" id="pref-limit" class="glass-input" value="50000">
+                            </div>
+                            <div class="form-group" style="margin-top:2rem;">
+                                <label>Manage Categories</label>
+                                <div id="category-list" class="category-manager">
+                                    <span class="cat-tag">Income <i class="fa-solid fa-lock"></i></span>
+                                    <span class="cat-tag">Expenses <i class="fa-solid fa-lock"></i></span>
+                                    <span class="cat-tag">Savings <i class="fa-solid fa-lock"></i></span>
+                                    <div class="add-cat">
+                                        <input type="text" id="new-cat-input" class="glass-input" placeholder="New category...">
+                                        <button id="btn-add-cat"><i class="fa-solid fa-plus"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button id="save-budget-prefs" class="btn-primary glass-button"><i class="fa-solid fa-save"></i> Save Preferences</button>
+                        </section>
+
+                        <!-- Language Section -->
+                        <section id="s-language" class="settings-section">
+                            <h2>Language Settings</h2>
+                            <div class="setting-item">
+                                <div>
+                                    <h3>System Language</h3>
+                                    <p class="text-muted">Choose your preferred language for the interface.</p>
+                                </div>
+                                <select id="pref-lang" class="glass-input" style="width:150px;">
+                                    <option value="en">English</option>
+                                    <option value="hi">Hindi (हिन्दी)</option>
+                                </select>
+                            </div>
+                        </section>
+
+                        <!-- Data Section -->
+                        <section id="s-data" class="settings-section">
+                            <h2>Data Management</h2>
+                            <div class="setting-item">
+                                <div>
+                                    <h3>Backup All Data</h3>
+                                    <p class="text-muted">Download all your records, goals, and settings in JSON format.</p>
+                                </div>
+                                <button id="btn-export-all" class="glass-button"><i class="fa-solid fa-download"></i> Export Data</button>
+                            </div>
+                            <div class="setting-item danger-text">
+                                <div>
+                                    <h3>Clear All Data</h3>
+                                    <p class="text-muted">Permanently delete all transactions and goals. This cannot be undone.</p>
+                                </div>
+                                <button id="btn-clear-all" class="glass-button" style="border-color:var(--danger); color:var(--danger);"><i class="fa-solid fa-trash-can"></i> Clear Records</button>
+                            </div>
+                        </section>
+
+                        <!-- Account Section -->
+                        <section id="s-account" class="settings-section">
+                            <h2 class="danger-text">Account Settings</h2>
+                            <div class="setting-item">
+                                <div>
+                                    <h3>Sign Out</h3>
+                                    <p class="text-muted">Safely log out of your ProBudget account.</p>
+                                </div>
+                                <button id="btn-logout" class="glass-button"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                            </div>
+                            <div class="setting-item danger-text">
+                                <div>
+                                    <h3>Delete Account</h3>
+                                    <p class="text-muted">Completely remove your profile and all associated data.</p>
+                                </div>
+                                <button id="btn-delete-account" class="btn-primary" style="background:var(--danger); border:none; margin-top:0;"><i class="fa-solid fa-user-slash"></i> Delete Forever</button>
+                            </div>
+                        </section>
+
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Add/Edit Goal Modal -->
+    <div id="goal-modal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2 id="goal-modal-title">Create New Goal</h2>
+                <button class="modal-close" id="close-goal-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="goal-form" class="transaction-form">
+                <input type="hidden" id="goal-id">
+                <div class="form-group">
+                    <label>Goal Name <span class="required">*</span></label>
+                    <input type="text" id="goal-name" class="glass-input" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Category <span class="required">*</span></label>
+                        <select id="goal-category" class="glass-input" required>
+                            <option value="Travel">Travel</option>
+                            <option value="Gadget">Gadget</option>
+                            <option value="Education">Education</option>
+                            <option value="Emergency">Emergency</option>
+                            <option value="Vehicle">Vehicle</option>
+                            <option value="Property">Property</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group half">
+                        <label>Deadline <span class="required">*</span></label>
+                        <input type="date" id="goal-deadline" class="glass-input" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Target Amount (₹) <span class="required">*</span></label>
+                        <input type="number" id="goal-target" class="glass-input" step="0.01" required>
+                    </div>
+                    <div class="form-group half">
+                        <label>Initial Saved Amount (₹)</label>
+                        <input type="number" id="goal-saved" class="glass-input" step="0.01" value="0">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary glass-button glow-button hover-lift" style="width: 100%; margin-top: 1.5rem;"><i class="fa-solid fa-save"></i> Save Goal</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Money Modal -->
+    <div id="add-money-modal" class="modal-overlay">
+        <div class="modal-content glass-panel" style="max-width: 400px;">
+             <div class="modal-header">
+                <h2>Add Money to Goal</h2>
+                <button class="modal-close" id="close-money-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="money-form" class="transaction-form">
+                <input type="hidden" id="money-goal-id">
+                <div class="form-group">
+                    <label>Amount to Add (₹) <span class="required">*</span></label>
+                    <input type="number" id="money-amount" class="glass-input" step="0.01" required>
+                </div>
+                <button type="submit" class="btn-primary glass-button glow-button hover-lift" style="width: 100%; margin-top: 1.5rem;"><i class="fa-solid fa-plus"></i> Add Funds</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Goal History Modal -->
+    <div id="history-modal" class="modal-overlay">
+        <div class="modal-content glass-panel" style="max-width: 450px;">
+             <div class="modal-header">
+                <h2 id="history-modal-title">Goal History</h2>
+                <button class="modal-close" id="close-history-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="history-list-container" style="max-height: 300px; overflow-y: auto; margin-top: 1rem;">
+                <!-- History items injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    </div> <!-- End app-container -->
+    </div> <!-- End main-app -->
+
+    <!-- Google Account Selector Modal -->
+    <div id="google-auth-modal" class="modal-overlay">
+        <div class="modal-content google-auth-card scale-in">
+            <div class="google-logo-wrapper">
+                <svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-1 .67-2.28 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.67-.35-1.39-.35-2.09s.13-1.42.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.66l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/><path d="M0 0h24v24H0z" fill="none"/></svg>
+            </div>
+            <h2>Sign in</h2>
+            <p class="subtitle">to continue to ProBudget</p>
+            
+            <div class="google-accounts-list">
+                <div class="account-item" onclick="selectGoogleAccount('Mayank', 'mayank.personal@gmail.com', 'https://ui-avatars.com/api/?name=Mayank&background=4285F4&color=fff')">
+                    <img src="https://ui-avatars.com/api/?name=Mayank&background=4285F4&color=fff" alt="Avatar">
+                    <div class="acc-info">
+                        <span class="acc-name">Mayank (Personal)</span>
+                        <span class="acc-email">mayank.personal@gmail.com</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+                <div class="account-item" onclick="selectGoogleAccount('Alex Smith', 'alex.smith@work.com', 'https://ui-avatars.com/api/?name=Alex+Smith&background=34A853&color=fff')">
+                    <img src="https://ui-avatars.com/api/?name=Alex+Smith&background=34A853&color=fff" alt="Avatar">
+                    <div class="acc-info">
+                        <span class="acc-name">Alex Smith</span>
+                        <span class="acc-email">alex.smith@work.com</span>
+                    </div>
+                </div>
+                <div class="account-item secondary" onclick="useAnotherAccount()">
+                    <div class="icon-circle"><i class="fa-solid fa-user-plus"></i></div>
+                    <span class="acc-name">Use another account</span>
+                </div>
+            </div>
+
+            <div class="google-footer">
+                <p>To continue, Google will share your name, email address, language preference, and profile picture with ProBudget.</p>
+                <div class="footer-links">
+                    <a href="#">Help</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <!-- Chart.js for visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

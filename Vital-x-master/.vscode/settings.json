@@ -1,0 +1,12 @@
+{
+    "json.schemaDownload.enable": true,
+    "json.validate.enable": true,
+    "files.exclude": {
+        "**/node_modules": true
+    },
+    "json.schemas": [],
+    "search.exclude": {
+        "**/node_modules": true,
+        "**/dist": true
+    }
+}
